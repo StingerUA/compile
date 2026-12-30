@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Умная деревянная подставка — Калькулятор и сравнение (RU / TR)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            espresso: {
+              950: '#16110E',
+              900: '#211915',
+              800: '#322620',
+              700: '#47362D',
+            },
+            walnut: {
+              600: '#6D4C3D',
+              500: '#855E4B',
+              400: '#A67B5B',
+            },
+            cream: {
+              50: '#FAF8F5',
+              100: '#F3EFE9',
+              200: '#E6DFD5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #211915;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Realistic Walnut Wood Grain CSS Texture */
+    .wood-texture {
+      background-color: #6B442A;
+      background-image:
+        repeating-linear-gradient(
+          92deg,
+          rgba(38, 20, 10, 0.14) 0px,
+          rgba(38, 20, 10, 0.14) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          88deg,
+          rgba(168, 118, 78, 0.12) 0px,
+          rgba(168, 118, 78, 0.12) 4px,
+          transparent 4px,
+          transparent 16px
+        ),
+        linear-gradient(145deg, #7D5134 0%, #593620 55%, #472917 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 226, 194, 0.25),
+        inset 0 -8px 18px rgba(20, 10, 4, 0.55),
+        0 20px 35px -10px rgba(33, 25, 21, 0.35);
+    }
+
+    /* Blueprint X-Ray Grid for Cutaway View */
+    .blueprint-bg {
+      background-color: #132238;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+      box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.65),
+        0 18px 30px -10px rgba(15, 23, 42, 0.45);
+    }
+
+    /* Matte E-Ink Paper Look */
+    .eink-surface {
+      background-color: #E3E5DE !important;
+      color: #1A1C19 !important;
+      background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 0);
+      background-size: 3px 3px;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.25) !important;
+    }
+
+    /* Glowing TFT Screen */
+    .tft-surface {
+      background: linear-gradient(160deg, #16181D 0%, #0C0E12 100%);
+      color: #F8FAFC;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.18), inset 0 0 2px rgba(255,255,255,0.2);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #E6DFD5;
+      height: 8px;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #D97706;
+      border: 3px solid #FFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    /* Smooth transitions */
+    .transition-screen {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-espresso-950">
+
+  <!-- STICKY COMPACT HEADER -->
+  <header class="sticky top-0 z-40 bg-espresso-950/95 backdrop-blur-md text-cream-50 border-b border-espresso-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-inner shrink-0">
+          <!-- Wood / Screen Icon -->
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+            <path d="M7 9h10M7 13h6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-sm sm:text-base leading-tight tracking-tight" data-i18n="headerTitle">
+            Умная подставка под салфетки
+          </h1>
+          <p class="text-[11px] sm:text-xs text-cream-200/75" data-i18n="headerSubtitle">
+            Визуальное сравнение и калькулятор себестоимости (Турция)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Instant RU / TR Language Switcher -->
+        <div class="inline-flex rounded-xl bg-espresso-800 p-1 border border-espresso-700" role="group" aria-label="Language Switcher">
+          <button id="btnLangRU" onclick="setLang('ru')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-amber-500 text-espresso-950 shadow-sm">
+            RU
+          </button>
+          <button id="btnLangTR" onclick="setLang('tr')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-cream-200 hover:text-white">
+            TR
+          </button>
+        </div>
+
+        <!-- Copy Estimate Button -->
+        <button onclick="copyEstimate()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold shadow-sm transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span data-i18n="btnCopyEstimate">Смета</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: VISUAL COMPARISON & INTERACTIVE WOODEN STAND MOCKUP        -->
+    <!-- ===================================================================== -->
+    <section id="visual-stage" class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-7 border-b border-cream-200 bg-gradient-to-r from-cream-50 to-white">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-2" data-i18n="sec1Badge">
+              Интерактивный макет 1:1
+            </span>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-espresso-950" data-i18n="sec1Title">
+              Визуальное сравнение вариантов в деревянном корпусе
+            </h2>
+            <p class="text-sm text-espresso-700/80 mt-1" data-i18n="sec1Desc">
+              Выберите готовую сборку или настройте компоненты ниже — макет покажет реальные пропорции экрана в окне 10×8 см и компоновку внутри.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Preset Buttons -->
+        <div class="mt-5">
+          <div class="text-xs font-semibold text-espresso-700 uppercase tracking-wider mb-2.5" data-i18n="presetsLabel">
+            Готовые пресеты (нажмите для сравнения):
+          </div>
+          <div id="presetButtons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Stage Body -->
+      <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Left/Center: Interactive Wooden Stand & Cutaway -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <!-- Stage Controls Bar -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-6 bg-cream-100 p-2 rounded-2xl border border-cream-200">
+            <!-- View Mode Toggle -->
+            <div class="inline-flex rounded-xl bg-white p-1 shadow-sm border border-cream-200">
+              <button id="viewExteriorBtn" onclick="setViewMode('exterior')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-espresso-900 text-white">
+                <span data-i18n="viewExterior">Вид на столике</span>
+              </button>
+              <button id="viewInsideBtn" onclick="setViewMode('inside')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100">
+                <span data-i18n="viewInside">Внутри корпуса (X-Ray)</span>
+              </button>
+            </div>
+
+            <!-- Exterior Screen Content Toggle -->
+            <div id="screenContentControls" class="inline-flex rounded-xl bg-white p-1 shadow-sm border border-cream-200">
+              <button id="contentLogoBtn" onclick="setScreenContent('logo')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-espresso-950">
+                <span data-i18n="contentLogo">Логотип</span>
+              </button>
+              <button id="contentBillBtn" onclick="setScreenContent('bill')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100">
+                <span data-i18n="contentBill">Счёт за блюда</span>
+              </button>
+            </div>
+
+            <!-- Brightness Toggle (Hidden for E-Ink) -->
+            <div id="brightnessControls" class="inline-flex rounded-xl bg-white p-1 shadow-sm border border-cream-200">
+              <button id="bright100Btn" onclick="setBrightness(100)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-100 text-amber-900">
+                100%
+              </button>
+              <button id="bright50Btn" onclick="setBrightness(50)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100">
+                50% <span class="hidden sm:inline" data-i18n="dimShort">Эко</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MOCKUP CANVAS CONTAINER -->
+          <div class="w-full max-w-md flex flex-col items-center justify-center py-4 px-2 relative">
+
+            <!-- Folded White Napkins sticking out the top -->
+            <div class="relative w-56 h-12 -mb-3 z-0 flex justify-center items-end">
+              <div class="w-48 h-11 bg-gradient-to-b from-white to-slate-100 border border-slate-200 rounded-t-md shadow-sm transform -rotate-2"></div>
+              <div class="w-44 h-12 bg-gradient-to-b from-white to-slate-50 border border-slate-200 rounded-t-md shadow-sm absolute bottom-0 transform rotate-1"></div>
+              <div class="w-40 h-9 bg-white border border-slate-200/80 rounded-t-sm absolute bottom-0"></div>
+            </div>
+
+            <!-- EXTERIOR VIEW: Wooden Napkin Holder -->
+            <div id="mockupExterior" class="relative z-10 w-full max-w-[340px] rounded-2xl p-5 pt-6 pb-6 wood-texture border-2 border-[#3E2414]">
+              <!-- Top Wood Bevel Highlight -->
+              <div class="absolute top-1.5 left-4 right-4 h-1 rounded-full bg-white/15"></div>
+
+              <!-- Dimension Label: 100 mm (10 cm) Top -->
+              <div class="flex items-center justify-between text-[10px] font-mono text-amber-200/90 mb-1.5 px-1">
+                <span>◄────────</span>
+                <span class="bg-espresso-950/70 px-2 py-0.5 rounded text-amber-300 font-bold" data-i18n="dim100">Окно 100 мм (10 см)</span>
+                <span>────────►</span>
+              </div>
+
+              <!-- Scaled 100x80 mm Reference Frame (Scale: 2.6px per mm -> 260px x 208px) -->
+              <div class="relative mx-auto flex items-center justify-center rounded-xl border-2 border-dashed border-amber-300/60 bg-espresso-950/35"
+                   style="width: 260px; height: 208px;">
+
+                <!-- Right Vertical Dimension Label: 80 mm -->
+                <div class="absolute -right-7 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-mono text-amber-200/90 whitespace-nowrap bg-espresso-950/70 px-1.5 py-0.5 rounded">
+                  80 мм
+                </div>
+
+                <!-- Dynamic Proportional Display Bezel + Active Screen -->
+                <div id="dynamicScreenFrame" class="transition-screen relative rounded-lg overflow-hidden border-[3px] border-neutral-900 flex flex-col justify-between p-2.5 select-none tft-surface"
+                     style="width: 218px; height: 146px;">
+                  <!-- Content injected by JS (Logo or Bill) -->
+                </div>
+              </div>
+
+              <!-- Bottom Table Contact & Status LED -->
+              <div class="mt-3 flex items-center justify-between px-1 text-[10px] text-amber-100/80">
+                <div class="flex items-center gap-1.5">
+                  <span id="statusLedDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                  <span id="mockupModelCaption" class="font-mono font-semibold">4.0" ST7796S (84×56 мм)</span>
+                </div>
+                <span id="mockupFitBadge" class="bg-espresso-950/70 text-amber-300 px-2 py-0.5 rounded font-mono font-bold">59%</span>
+              </div>
+            </div>
+
+            <!-- INSIDE / X-RAY CUTAWAY VIEW -->
+            <div id="mockupInside" class="hidden relative z-10 w-full max-w-[340px] rounded-2xl p-4 blueprint-bg border-2 border-sky-400/50 text-sky-100">
+              <div class="flex items-center justify-between text-[10px] font-mono text-sky-300 border-b border-sky-400/30 pb-2 mb-3">
+                <span class="font-bold uppercase tracking-wider" data-i18n="xrayHeader">ВНУТРЕННЯЯ КОМПОНОВКА (X-RAY)</span>
+                <span id="xrayWireBadge" class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 font-bold">8 SPI</span>
+              </div>
+
+              <!-- Dynamic SVG / HTML Cutaway Diagram -->
+              <div id="xrayDiagram" class="space-y-3 text-xs">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Wooden Table Surface Shadow -->
+            <div class="w-72 h-3 bg-espresso-950/20 rounded-full blur-md mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live Spec Badges & Battery Runtime Gauge -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold text-espresso-700 uppercase tracking-wider" data-i18n="activeConfigLabel">Текущая конфигурация</span>
+              <span id="specPricePill" class="px-2.5 py-1 rounded-full bg-espresso-900 text-amber-300 text-xs font-bold font-mono">~2 490 TL</span>
+            </div>
+            <h3 id="specConfigTitle" class="font-display font-bold text-lg text-espresso-950">4.0" SPI TFT + ESP32-WROOM</h3>
+            <p id="specConfigNote" class="text-xs text-espresso-700/90 mt-1">Оптимальное попадание в окно 10×8 см, яркий цветной экран.</p>
+          </div>
+
+          <!-- 4 Spec Cards -->
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Window Fit -->
+            <div class="bg-white rounded-2xl p-3.5 border border-cream-200 shadow-sm">
+              <div class="text-[11px] text-espresso-700/75 font-medium" data-i18n="specWindowFit">Заполнение окна 10×8 см</div>
+              <div id="specFitValue" class="font-display font-bold text-lg text-espresso-950 mt-0.5">84×56 мм</div>
+              <div id="specFitSub" class="text-[11px] text-emerald-700 font-semibold mt-0.5">Отличный баланс</div>
+            </div>
+
+            <!-- Wiring Complexity -->
+            <div class="bg-white rounded-2xl p-3.5 border border-cream-200 shadow-sm">
+              <div class="text-[11px] text-espresso-700/75 font-medium" data-i18n="specWiring">Сложность сборки</div>
+              <div id="specWiringValue" class="font-display font-bold text-lg text-espresso-950 mt-0.5">8 проводов SPI</div>
+              <div id="specWiringSub" class="text-[11px] text-amber-700 font-semibold mt-0.5">Пайка / шлейф</div>
+            </div>
+
+            <!-- Night Visibility -->
+            <div class="bg-white rounded-2xl p-3.5 border border-cream-200 shadow-sm">
+              <div class="text-[11px] text-espresso-700/75 font-medium" data-i18n="specNight">Видимость в полумраке</div>
+              <div id="specNightValue" class="font-display font-bold text-lg text-emerald-700 mt-0.5">Да (подсветка)</div>
+              <div id="specNightSub" class="text-[11px] text-espresso-700/75 mt-0.5">Яркий цветной TFT</div>
+            </div>
+
+            <!-- Estimated Runtime -->
+            <div class="bg-white rounded-2xl p-3.5 border border-cream-200 shadow-sm">
+              <div class="text-[11px] text-espresso-700/75 font-medium" data-i18n="specRuntime">Автономность</div>
+              <div id="specRuntimeValue" class="font-display font-bold text-lg text-espresso-950 mt-0.5">18–20 ч</div>
+              <div id="specRuntimeSub" class="text-[11px] text-espresso-700/75 mt-0.5">2× 18650 (100% ярк.)</div>
+            </div>
+          </div>
+
+          <!-- Battery Runtime Gauge Bar -->
+          <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-sm">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold text-espresso-900" data-i18n="batteryGaugeLabel">Шкала автономности на одном заряде</span>
+              <span id="gaugePercentText" class="font-mono font-bold text-amber-700">1 рабочий день</span>
+            </div>
+            <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden">
+              <div id="batteryGaugeBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300" style="width: 45%;"></div>
+            </div>
+            <p id="batteryTipText" class="text-[11px] text-espresso-700/80 mt-2">
+              Совет: приглушение подсветки до 50% в режиме ожидания удваивает время работы (до 1.5–2 дней).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: INTERACTIVE COST CALCULATOR                                -->
+    <!-- ===================================================================== -->
+    <section id="calculator" class="space-y-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-2" data-i18n="sec2Badge">
+          Калькулятор бюджета (TL)
+        </span>
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-espresso-950" data-i18n="sec2Title">
+          Расчёт полной себестоимости партии столиков
+        </h2>
+        <p class="text-sm text-espresso-700/80 mt-1" data-i18n="sec2Desc">
+          Изменение любого параметра мгновенно обновляет макет выше и пересчитывает оптовые скидки (от 10 штук).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Interactive Controls -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- Quantity Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <label for="qtySlider" class="font-display font-bold text-base text-espresso-950" data-i18n="qtyLabel">
+                Количество столиков в ресторане
+              </label>
+              <div class="flex items-center gap-2">
+                <span id="wholesaleBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                  ✓ <span data-i18n="wholesaleActive">Опт от 10 шт. активен</span>
+                </span>
+                <input id="qtyNumber" type="number" min="1" max="50" value="10"
+                       oninput="setQuantity(this.value)"
+                       class="w-16 text-center font-mono font-bold text-base py-1 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              </div>
+            </div>
+
+            <input id="qtySlider" type="range" min="1" max="50" value="10" oninput="setQuantity(this.value)" class="w-full">
+
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button onclick="setQuantity(1)" class="qty-quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 hover:bg-amber-50 transition-colors" data-i18n="qty1">1 (Прототип)</button>
+              <button onclick="setQuantity(10)" class="qty-quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 hover:bg-amber-50 transition-colors">10</button>
+              <button onclick="setQuantity(20)" class="qty-quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 hover:bg-amber-50 transition-colors">20</button>
+              <button onclick="setQuantity(30)" class="qty-quick-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-cream-200 bg-cream-50 hover:bg-amber-50 transition-colors">30</button>
+            </div>
+          </div>
+
+          <!-- Core Hardware Selectors -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-sm space-y-5">
+            <!-- 1. Display -->
+            <div>
+              <label for="selectDisplay" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-2" data-i18n="labelDisplay">
+                1. Экран (Дисплей)
+              </label>
+              <select id="selectDisplay" onchange="onControlChange()" class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3.5 py-2.5 text-sm font-semibold text-espresso-950 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <!-- 2. Microcontroller -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="selectMcu" class="block text-xs font-bold uppercase tracking-wider text-espresso-700" data-i18n="labelMcu">
+                  2. Микроконтроллер (Плата)
+                </label>
+                <span id="mcuBuiltinBadge" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200" data-i18n="mcuBuiltinTag">
+                  Встроен в экран — 0 TL
+                </span>
+              </div>
+              <select id="selectMcu" onchange="onControlChange()" class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3.5 py-2.5 text-sm font-semibold text-espresso-950 focus:outline-none focus:ring-2 focus:ring-amber-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <!-- 3. Power System -->
+            <div>
+              <label for="selectPower" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-2" data-i18n="labelPower">
+                3. Система питания
+              </label>
+              <select id="selectPower" onchange="onControlChange()" class="w-full rounded-xl border border-cream-200 bg-cream-50 px-3.5 py-2.5 text-sm font-semibold text-espresso-950 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Practical Add-ons & Wood Fabrication -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-200 shadow-sm space-y-3.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1" data-i18n="addonsTitle">
+              4. Деревянный корпус, сборка и эксплуатация
+            </h3>
+
+            <!-- Wood Body -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200 cursor-pointer hover:border-amber-300 transition-colors">
+              <div class="flex items-start gap-3">
+                <input id="chkWood" type="checkbox" checked onchange="onControlChange()" class="mt-1 w-4 h-4 accent-amber-600 rounded">
+                <div>
+                  <div class="text-sm font-semibold text-espresso-950" data-i18n="addonWoodTitle">Деревянный корпус (фанера/МДФ, лазер, лак)</div>
+                  <div class="text-xs text-espresso-700/75" data-i18n="addonWoodDesc">Редактируемая оценка за 1 подставку</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <input id="priceWood" type="number" min="0" step="10" value="200" oninput="onControlChange()" class="w-20 text-right font-mono font-bold text-sm py-1 px-2 rounded-lg border border-cream-200 bg-white">
+                <span class="text-xs font-bold text-espresso-700">TL</span>
+              </div>
+            </label>
+
+            <!-- Wiring / Magnets / Dimmer -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200 cursor-pointer hover:border-amber-300 transition-colors">
+              <div class="flex items-start gap-3">
+                <input id="chkWiring" type="checkbox" checked onchange="onControlChange()" class="mt-1 w-4 h-4 accent-amber-600 rounded">
+                <div>
+                  <div class="text-sm font-semibold text-espresso-950" data-i18n="addonWiringTitle">Провода, магниты крышки, крепёж и диммер</div>
+                  <div class="text-xs text-espresso-700/75" data-i18n="addonWiringDesc">Расходники и транзистор регулировки яркости</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <input id="priceWiring" type="number" min="0" step="10" value="100" oninput="onControlChange()" class="w-20 text-right font-mono font-bold text-sm py-1 px-2 rounded-lg border border-cream-200 bg-white">
+                <span class="text-xs font-bold text-espresso-700">TL</span>
+              </div>
+            </label>
+
+            <!-- Rotation Spare Batteries -->
+            <label id="rowRotationBatt" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200 cursor-pointer hover:border-amber-300 transition-colors">
+              <div class="flex items-start gap-3">
+                <input id="chkRotation" type="checkbox" checked onchange="onControlChange()" class="mt-1 w-4 h-4 accent-amber-600 rounded">
+                <div>
+                  <div class="text-sm font-semibold text-espresso-950" data-i18n="addonRotTitle">Сменный комплект батарей (+2× 18650 на столик)</div>
+                  <div class="text-xs text-espresso-700/75" data-i18n="addonRotDesc">Пока одна пара работает, вторая заряжается на баре</div>
+                </div>
+              </div>
+              <span id="priceRotationLabel" class="font-mono font-bold text-sm text-espresso-900 shrink-0">+312 TL</span>
+            </label>
+
+            <!-- Reverse Polarity Protection Cassette -->
+            <label id="rowJstProtection" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-amber-50/70 border border-amber-200 cursor-pointer hover:border-amber-400 transition-colors">
+              <div class="flex items-start gap-3">
+                <input id="chkJst" type="checkbox" onchange="onControlChange()" class="mt-1 w-4 h-4 accent-amber-600 rounded">
+                <div>
+                  <div class="text-sm font-semibold text-espresso-950" data-i18n="addonJstTitle">Защита от переполюсовки (кассета JST / XT30)</div>
+                  <div class="text-xs text-amber-900/80" data-i18n="addonJstDesc">Рекомендуется! Персонал не сможет вставить батареи наоборот</div>
+                </div>
+              </div>
+              <span class="font-mono font-bold text-sm text-espresso-900 shrink-0">+80 TL</span>
+            </label>
+
+            <!-- Shared Bar Chargers -->
+            <label id="rowBarChargers" class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200 cursor-pointer hover:border-amber-300 transition-colors">
+              <div class="flex items-start gap-3">
+                <input id="chkChargers" type="checkbox" checked onchange="onControlChange()" class="mt-1 w-4 h-4 accent-amber-600 rounded">
+                <div>
+                  <div class="text-sm font-semibold text-espresso-950" data-i18n="addonChargerTitle">Зарядные станции на бар (4 слота Type-C, 550 TL)</div>
+                  <div id="chargerCountDesc" class="text-xs text-espresso-700/75">Авторасчёт: 3 шт. (1 зарядка на каждые 4 столика)</div>
+                </div>
+              </div>
+              <span id="priceChargerLabel" class="font-mono font-bold text-sm text-espresso-900 shrink-0">1 650 TL</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Live Cost Breakdown -->
+        <div class="lg:col-span-5 lg:sticky lg:top-20">
+          <div class="bg-espresso-950 text-cream-50 rounded-3xl p-6 shadow-xl border border-espresso-800 space-y-5">
+            <div class="flex items-center justify-between border-b border-espresso-800 pb-4">
+              <div>
+                <div class="text-xs text-cream-200/70 uppercase tracking-wider font-semibold" data-i18n="summaryTitle">Итоговая смета</div>
+                <div id="summaryQtySubtitle" class="text-sm font-semibold text-amber-400 mt-0.5">Партия: 10 столиков</div>
+              </div>
+              <div id="summarySavingsBadge" class="px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+                −1 400 TL опт
+              </div>
+            </div>
+
+            <!-- Main Metrics -->
+            <div class="space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm text-cream-200/80" data-i18n="costPerTableBase">1 столик (электроника + дерево):</span>
+                <span id="outUnitBase" class="font-mono font-bold text-lg text-white">2 490 TL</span>
+              </div>
+              <div id="rowUnitWithRot" class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm text-cream-200/80" data-i18n="costPerTableRot">1 столик (со сменными батареями):</span>
+                <span id="outUnitFull" class="font-mono font-bold text-base text-amber-300">2 802 TL</span>
+              </div>
+              <div id="rowInfraTotal" class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm text-cream-200/80" data-i18n="costInfra">Общие зарядки на бар (разово):</span>
+                <span id="outInfra" class="font-mono font-bold text-base text-sky-300">1 650 TL</span>
+              </div>
+            </div>
+
+            <!-- Total Batch Budget -->
+            <div class="bg-espresso-900 rounded-2xl p-4 border border-espresso-800">
+              <div class="text-xs text-cream-200/70 uppercase tracking-wider font-semibold" data-i18n="totalBatchLabel">
+                Общий бюджет проекта
+              </div>
+              <div id="outGrandTotal" class="font-display font-extrabold text-3xl sm:text-4xl text-amber-400 mt-1 tracking-tight">
+                29 670 TL
+              </div>
+            </div>
+
+            <!-- Interactive Stacked Cost Share Bar -->
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-cream-200/75" data-i18n="costShareLabel">Структура цены 1 столика:</div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-espresso-800">
+                <div id="barDisplay" class="bg-amber-500 h-full transition-all duration-300" style="width: 50%"></div>
+                <div id="barMcu" class="bg-sky-500 h-full transition-all duration-300" style="width: 16%"></div>
+                <div id="barPower" class="bg-emerald-500 h-full transition-all duration-300" style="width: 22%"></div>
+                <div id="barWood" class="bg-walnut-400 h-full transition-all duration-300" style="width: 12%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-cream-200/80"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span><span data-i18n="legDisplay">Экран</span></span>
+                  <span id="valDisplay" class="font-mono font-semibold">1 250 TL</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-cream-200/80"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span><span data-i18n="legMcu">Плата</span></span>
+                  <span id="valMcu" class="font-mono font-semibold">410 TL</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-cream-200/80"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span data-i18n="legPower">Питание</span></span>
+                  <span id="valPower" class="font-mono font-semibold">550 TL</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="flex items-center gap-1.5 text-cream-200/80"><span class="w-2.5 h-2.5 rounded-full bg-walnut-400"></span><span data-i18n="legWood">Дерево/Сборка</span></span>
+                  <span id="valWood" class="font-mono font-semibold">300 TL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copy Summary Button -->
+            <button onclick="copyEstimate()" class="w-full py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-espresso-950 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-i18n="btnCopyFull">Скопировать расчёт в буфер</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: SIDE-BY-SIDE COMPARISON TABLE                              -->
+    <!-- ===================================================================== -->
+    <section id="comparison" class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-7 border-b border-cream-200">
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-espresso-950" data-i18n="sec3Title">
+          Сравнительная таблица 5 основных конфигураций
+        </h2>
+        <p class="text-sm text-espresso-700/80 mt-1" data-i18n="sec3Desc">
+          Цены указаны за 1 столик с учётом дерева (200 TL), расходников (100 TL) и базового комплекта питания 2×18650 (без сменных батарей).
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="bg-cream-100 text-espresso-800 text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-5 font-bold" data-i18n="thConfig">Конфигурация</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="thFit">Окно 10×8 см</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="thNight">Ночь / Зал</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="thAssembly">Сборка</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="thBattery">Батарея (2×18650)</th>
+              <th class="py-3.5 px-4 font-bold" data-i18n="thPrice">Цена (1 / 10+ шт.)</th>
+              <th class="py-3.5 px-5 font-bold" data-i18n="thBest">Лучше всего для</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody" class="divide-y divide-cream-200 text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: TURKEY PROCUREMENT CATALOG (ALL DIRECT LINKS)              -->
+    <!-- ===================================================================== -->
+    <section id="catalog" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 mb-2" data-i18n="sec4Badge">
+            Закупка в Турции (Прямые ссылки)
+          </span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-espresso-950" data-i18n="sec4Title">
+            Каталог комплектующих и турецких магазинов
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-cream-200 shadow-sm">
+          <button onclick="setCatalogFilter('all')" id="catAll" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-espresso-900 text-white transition-all" data-i18n="catAll">Все</button>
+          <button onclick="setCatalogFilter('screens')" id="catScreens" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-espresso-700 hover:bg-cream-100 transition-all" data-i18n="catScreens">Экраны</button>
+          <button onclick="setCatalogFilter('boards')" id="catBoards" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-espresso-700 hover:bg-cream-100 transition-all" data-i18n="catBoards">Платы</button>
+          <button onclick="setCatalogFilter('power')" id="catPower" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-espresso-700 hover:bg-cream-100 transition-all" data-i18n="catPower">Питание</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: ENGINEERING & RESTAURANT SAFETY NOTES                      -->
+    <!-- ===================================================================== -->
+    <section id="safety-notes" class="space-y-4 pb-8">
+      <h2 class="font-display font-bold text-xl sm:text-2xl text-espresso-950" data-i18n="sec5Title">
+        Важные инженерные нюансы для ресторана
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Note 1 -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-800 flex items-center justify-center font-bold shrink-0">1</div>
+          <div>
+            <h3 class="font-display font-bold text-sm text-espresso-950" data-i18n="note1Title">Только SPI, не Arduino Uno Shield</h3>
+            <p class="text-xs text-espresso-800/90 mt-1 leading-relaxed" data-i18n="note1Desc">
+              При заказе экрана проверяйте, чтобы в описании был интерфейс SPI (14 пинов с одной стороны). Параллельные экраны «Arduino Uno Shield» к ESP32 подключать крайне неудобно.
+            </p>
+          </div>
+        </div>
+
+        <!-- Note 2 -->
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 flex gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-800 flex items-center justify-center font-bold shrink-0">!</div>
+          <div>
+            <h3 class="font-display font-bold text-sm text-espresso-950" data-i18n="note2Title">Защита от переполюсовки на Shield V8</h3>
+            <p class="text-xs text-espresso-800/90 mt-1 leading-relaxed" data-i18n="note2Desc">
+              У платы 18650 Battery Shield V8 нет защиты от неправильной установки батарейки. Если официант в полумраке перепутает + и −, плата сгорит. Используйте ночную USB-зарядку или сменные кассеты с разъёмом JST / XT30.
+            </p>
+          </div>
+        </div>
+
+        <!-- Note 3 -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-800 flex items-center justify-center font-bold shrink-0">3</div>
+          <div>
+            <h3 class="font-display font-bold text-sm text-espresso-950" data-i18n="note3Title">Честная ёмкость 18650 (Orion / Aspilsan)</h3>
+            <p class="text-xs text-espresso-800/90 mt-1 leading-relaxed" data-i18n="note3Desc">
+              Физический предел элемента 18650 — около 3500 мА·ч. Никогда не покупайте дешёвые банки с надписями «5200 / 12000 mAh» — в них реально 600–1200 мА·ч, и экран погаснет через 3 часа.
+            </p>
+          </div>
+        </div>
+
+        <!-- Note 4 -->
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 flex gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-800 flex items-center justify-center font-bold shrink-0">4</div>
+          <div>
+            <h3 class="font-display font-bold text-sm text-espresso-950" data-i18n="note4Title">Внешняя IPEX-антенна для вашей ESP32-S3</h3>
+            <p class="text-xs text-espresso-800/90 mt-1 leading-relaxed" data-i18n="note4Desc">
+              На вашей текущей плате ESP32-S3-DevKitC-1 нет печатной антенны — для стабильного Wi-Fi в зале обязательно подключите внешнюю 2.4 ГГц антенну-наклейку в разъём U.FL/IPEX внутри дерева.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-espresso-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-espresso-700 text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Смета скопирована!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. BILINGUAL DICTIONARY (RU & TR)
+    // -----------------------------------------------------------------------
+    const I18N = {
+      ru: {
+        headerTitle: "Умная подставка под салфетки",
+        headerSubtitle: "Визуальное сравнение и калькулятор себестоимости (Турция)",
+        btnCopyEstimate: "Смета",
+        sec1Badge: "Интерактивный макет 1:1",
+        sec1Title: "Визуальное сравнение вариантов в деревянном корпусе",
+        sec1Desc: "Выберите готовую сборку или настройте компоненты ниже — макет покажет реальные пропорции экрана в окне 10×8 см и компоновку внутри.",
+        presetsLabel: "Готовые пресеты (нажмите для сравнения):",
+        viewExterior: "Вид на столике",
+        viewInside: "Внутри корпуса (X-Ray)",
+        contentLogo: "Логотип",
+        contentBill: "Счёт за блюда",
+        dimShort: "Эко",
+        dim100: "Окно 100 мм (10 см)",
+        xrayHeader: "ВНУТРЕННЯЯ КОМПОНОВКА (X-RAY)",
+        activeConfigLabel: "Текущая конфигурация",
+        specWindowFit: "Заполнение окна 10×8 см",
+        specWiring: "Сложность сборки",
+        specNight: "Видимость в полумраке",
+        specRuntime: "Автономность",
+        batteryGaugeLabel: "Шкала автономности на одном заряде",
+        sec2Badge: "Калькулятор бюджета (TL)",
+        sec2Title: "Расчёт полной себестоимости партии столиков",
+        sec2Desc: "Изменение любого параметра мгновенно обновляет макет выше и пересчитывает оптовые скидки (от 10 штук).",
+        qtyLabel: "Количество столиков в ресторане",
+        wholesaleActive: "Опт от 10 шт. активен",
+        wholesaleInactive: "Розница (опт от 10 шт.)",
+        qty1: "1 (Прототип)",
+        labelDisplay: "1. Экран (Дисплей)",
+        labelMcu: "2. Микроконтроллер (Плата)",
+        mcuBuiltinTag: "Встроен в экран — 0 TL",
+        labelPower: "3. Система питания",
+        addonsTitle: "4. Деревянный корпус, сборка и эксплуатация",
+        addonWoodTitle: "Деревянный корпус (фанера/МДФ, лазер, лак)",
+        addonWoodDesc: "Редактируемая оценка за 1 подставку",
+        addonWiringTitle: "Провода, магниты крышки, крепёж и диммер",
+        addonWiringDesc: "Расходники и транзистор регулировки яркости",
+        addonRotTitle: "Сменный комплект батарей (+2× 18650 на столик)",
+        addonRotDesc: "Пока одна пара работает, вторая заряжается на баре",
+        addonJstTitle: "Защита от переполюсовки (кассета JST / XT30)",
+        addonJstDesc: "Рекомендуется! Персонал не сможет вставить батареи наоборот",
+        addonChargerTitle: "Зарядные станции на бар (4 слота Type-C, 550 TL)",
+        summaryTitle: "Итоговая смета",
+        costPerTableBase: "1 столик (электроника + дерево):",
+        costPerTableRot: "1 столик (со сменными батареями):",
+        costInfra: "Общие зарядки на бар (разово):",
+        totalBatchLabel: "Общий бюджет проекта",
+        costShareLabel: "Структура цены 1 столика:",
+        legDisplay: "Экран",
+        legMcu: "Плата",
+        legPower: "Питание",
+        legWood: "Дерево/Сборка",
+        btnCopyFull: "Скопировать расчёт в буфер",
+        sec3Title: "Сравнительная таблица 5 основных конфигураций",
+        sec3Desc: "Цены указаны за 1 столик с учётом дерева (200 TL), расходников (100 TL) и базового комплекта питания 2×18650 (без сменных батарей).",
+        thConfig: "Конфигурация",
+        thFit: "Окно 10×8 см",
+        thNight: "Ночь / Зал",
+        thAssembly: "Сборка",
+        thBattery: "Батарея (2×18650)",
+        thPrice: "Цена (1 / 10+ шт.)",
+        thBest: "Лучше всего для",
+        sec4Badge: "Закупка в Турции (Прямые ссылки)",
+        sec4Title: "Каталог комплектующих и турецких магазинов",
+        catAll: "Все",
+        catScreens: "Экраны",
+        catBoards: "Платы",
+        catPower: "Питание",
+        sec5Title: "Важные инженерные нюансы для ресторана",
+        note1Title: "Только SPI, не Arduino Uno Shield",
+        note1Desc: "При заказе экрана проверяйте, чтобы в описании был интерфейс SPI (14 пинов с одной стороны). Параллельные экраны «Arduino Uno Shield» к ESP32 подключать крайне неудобно.",
+        note2Title: "Защита от переполюсовки на Shield V8",
+        note2Desc: "У платы 18650 Battery Shield V8 нет защиты от неправильной установки батарейки. Если официант в полумраке перепутает + и −, плата сгорит. Используйте ночную USB-зарядку или сменные кассеты с разъёмом JST / XT30.",
+        note3Title: "Честная ёмкость 18650 (Orion / Aspilsan)",
+        note3Desc: "Физический предел элемента 18650 — около 3500 мА·ч. Никогда не покупайте дешёвые банки с надписями «5200 / 12000 mAh» — в них реально 600–1200 мА·ч, и экран погаснет через 3 часа.",
+        note4Title: "Внешняя IPEX-антенна для вашей ESP32-S3",
+        note4Desc: "На вашей текущей плате ESP32-S3-DevKitC-1 нет печатной антенны — для стабильного Wi-Fi в зале обязательно подключите внешнюю 2.4 ГГц антенну-наклейку в разъём U.FL/IPEX внутри дерева.",
+        toastCopied: "Смета скопирована в буфер обмена!",
+        billTable: "СТОЛ №7",
+        billTitle: "СЧЁТ К ОПЛАТЕ",
+        billItem1: "Стейк Рибай",
+        billItem2: "Салат Буррата",
+        billItem3: "Лимонад ×2",
+        billTotal: "ИТОГО:",
+        billScan: "QR для оплаты",
+        logoSub: "РЕСТОРАН • БАР",
+        logoWelcome: "Добро пожаловать",
+        wiredText: "От сети 24/7",
+        wiredSub: "Кабель 5V USB в столе",
+        powerbankSub: "Пауэрбанк 5000 мА·ч",
+        batt100Sub: "2× 18650 (100% ярк.)",
+        batt50Sub: "2× 18650 (50% Эко)",
+        einkSub: "2× 18650 (глубокий сон)",
+        nightYes: "Да (подсветка)",
+        nightYesSub: "Яркий цветной экран",
+        nightNo: "Нет подсветки",
+        nightNoSub: "Только светлый зал",
+        wiring8: "8 проводов SPI",
+        wiring8Sub: "Пайка / шлейф",
+        wiring2: "2 провода питания",
+        wiring2Sub: "Минимум пайки!",
+        tipDim: "Совет: приглушение подсветки до 50% в режиме ожидания удваивает время работы (до 1.5–2 дней).",
+        tipEink: "E-Ink держит логотип вообще без расхода батареи — идеальная автономность в светлом зале.",
+        tipWired: "Проводное питание 5В позволяет держать 100% яркость круглосуточно без замены батарей.",
+        xrayWarningJst: "ВНИМАНИЕ: у Shield V8 нет защиты от переполюсовки! Включите опцию JST/XT30.",
+        xraySafeJst: "Защита активна: сменная кассета с ключом JST/XT30.",
+        xrayIpex: "+ Внешняя антенна 2.4 ГГц (IPEX)",
+        xrayHatch: "Магнитный лючок в основании дерева (98×49×24 мм)"
+      },
+      tr: {
+        headerTitle: "Akıllı Ahşap Peçetelik",
+        headerSubtitle: "Görsel Karşılaştırma ve Maliyet Hesaplayıcı (Türkiye)",
+        btnCopyEstimate: "Bütçe",
+        sec1Badge: "1:1 İnteraktif Maket",
+        sec1Title: "Ahşap Gövdede Donanım Seçeneklerinin Görsel Karşılaştırması",
+        sec1Desc: "Hazır bir paket seçin veya aşağıdan bileşenleri değiştirin — maket 10×8 cm penceredeki gerçek ekran oranlarını ve iç yerleşimi anında gösterir.",
+        presetsLabel: "Hazır Paketler (karşılaştırmak için tıklayın):",
+        viewExterior: "Masa Görünümü",
+        viewInside: "İç Yerleşim (X-Ray)",
+        contentLogo: "Logo",
+        contentBill: "Hesap / Adisyon",
+        dimShort: "Eko",
+        dim100: "Pencere 100 mm (10 cm)",
+        xrayHeader: "İÇ DONANIM YERLEŞİMİ (X-RAY)",
+        activeConfigLabel: "Seçili Konfigürasyon",
+        specWindowFit: "10×8 cm Pencere Uyumu",
+        specWiring: "Montaj Zorluğu",
+        specNight: "Loş Işıkta Görünürlük",
+        specRuntime: "Pil Ömrü",
+        batteryGaugeLabel: "Tek Şarjla Çalışma Süresi",
+        sec2Badge: "Maliyet Hesaplayıcı (TL)",
+        sec2Title: "Masa Başı ve Toplu Üretim Maliyet Hesabı",
+        sec2Desc: "Herhangi bir bileşeni değiştirdiğinizde yukarıdaki maket ve 10+ adet toptan indirimleri anında güncellenir.",
+        qtyLabel: "Restorandaki Masa Sayısı",
+        wholesaleActive: "10+ Adet Toptan İndirim Aktif",
+        wholesaleInactive: "Perakende (10+ adet indirimli)",
+        qty1: "1 (Prototip)",
+        labelDisplay: "1. Ekran (Panel)",
+        labelMcu: "2. Mikrodenetleyici (Kart)",
+        mcuBuiltinTag: "Ekrana Dahili — 0 TL",
+        labelPower: "3. Güç Sistemi",
+        addonsTitle: "4. Ahşap Gövde, Montaj ve İşletme",
+        addonWoodTitle: "Ahşap Gövde (Kontrplak/MDF, Lazer Kesim, Vernik)",
+        addonWoodDesc: "1 adet peçetelik için düzenlenebilir tahmin",
+        addonWiringTitle: "Kablolar, Kapak Mıknatısları, Tutucu ve Dimmer",
+        addonWiringDesc: "Sarf malzemeleri ve parlaklık kısma transistörü",
+        addonRotTitle: "Yedek Pil Seti (Masa başı +2× 18650)",
+        addonRotDesc: "Bir çift masada çalışırken diğeri barda şarj olur",
+        addonJstTitle: "Ters Kutup Koruması (JST / XT30 Soketli Kaset)",
+        addonJstDesc: "Önerilir! Personel pilleri ters takıp kartı yakamaz",
+        addonChargerTitle: "Bar Şarj İstasyonları (4 Yuvalı Type-C, 550 TL)",
+        summaryTitle: "Maliyet Özeti",
+        costPerTableBase: "1 Masa (Elektronik + Ahşap):",
+        costPerTableRot: "1 Masa (Yedek Piller Dahil):",
+        costInfra: "Bar Şarj Cihazları (Tek Seferlik):",
+        totalBatchLabel: "Toplam Proje Bütçesi",
+        costShareLabel: "1 Masa Maliyet Dağılımı:",
+        legDisplay: "Ekran",
+        legMcu: "Kart",
+        legPower: "Güç",
+        legWood: "Ahşap/Montaj",
+        btnCopyFull: "Maliyet Özetini Kopyala",
+        sec3Title: "5 Temel Konfigürasyonun Karşılaştırma Tablosu",
+        sec3Desc: "Fiyatlar 1 masa için ahşap (200 TL), montaj (100 TL) ve temel 2×18650 güç kiti dahil (yedek piller hariç) hesaplanmıştır.",
+        thConfig: "Konfigürasyon",
+        thFit: "10×8 cm Pencere",
+        thNight: "Gece / Loş Işık",
+        thAssembly: "Montaj",
+        thBattery: "Pil (2×18650)",
+        thPrice: "Fiyat (1 / 10+ ad.)",
+        thBest: "En Uygun Kullanım",
+        sec4Badge: "Türkiye Tedarik Rehberi (Doğrudan Linkler)",
+        sec4Title: "Bileşen ve Mağaza Kataloğu",
+        catAll: "Tümü",
+        catScreens: "Ekranlar",
+        catBoards: "Kartlar",
+        catPower: "Güç & Pil",
+        sec5Title: "Restoran Kullanımı İçin Kritik Mühendislik Notları",
+        note1Title: "Sadece SPI Alın, Arduino Uno Shield Almayın",
+        note1Desc: "Sipariş verirken mutlaka SPI arayüzlü (tek tarafta 14 pin) olmasına dikkat edin. Paralel 'Arduino Uno Shield' ekranların ESP32'ye bağlanması çok zordur.",
+        note2Title: "Shield V8'de Ters Kutup Koruması Yoktur",
+        note2Desc: "18650 Battery Shield V8 kartında ters pil koruması yoktur. Garson loş ışıkta + ve − kutbu ters takarsa kart anında yanar. Gece USB şarjı veya JST/XT30 soketli pil kaseti kullanın.",
+        note3Title: "Gerçek 18650 Kapasitesi (Orion / Aspilsan)",
+        note3Desc: "18650 pillerde fiziksel sınır ~3500 mAh'tir. Üzerinde '5200 / 12000 mAh' yazan ucuz pillerden uzak durun — gerçekte 600–1200 mAh çıkar ve ekran 3 saatte kapanır.",
+        note4Title: "Mevcut ESP32-S3 İçin Harici IPEX Anten",
+        note4Desc: "Elinizdeki ESP32-S3-DevKitC-1 kartında dahili PCB anten yoktur — restoranda stabil Wi-Fi için ahşap içine 2.4 GHz U.FL/IPEX yapışkanlı anten takmanız şarttır.",
+        toastCopied: "Maliyet özeti panoya kopyalandı!",
+        billTable: "MASA NO: 7",
+        billTitle: "HESAP ÖZETİ",
+        billItem1: "Dana Antrikot",
+        billItem2: "Burrata Salata",
+        billItem3: "Limonata ×2",
+        billTotal: "TOPLAM:",
+        billScan: "QR ile Öde",
+        logoSub: "RESTORAN • BAR",
+        logoWelcome: "Hoş Geldiniz",
+        wiredText: "7/24 Kablolu",
+        wiredSub: "Masadan 5V USB Kablo",
+        powerbankSub: "5000 mAh Powerbank",
+        batt100Sub: "2× 18650 (%100 Parl.)",
+        batt50Sub: "2× 18650 (%50 Eko)",
+        einkSub: "2× 18650 (Derin Uyku)",
+        nightYes: "Evet (Arka Işık)",
+        nightYesSub: "Parlak renkli TFT",
+        nightNo: "Arka Işık Yok",
+        nightNoSub: "Sadece aydınlık mekan",
+        wiring8: "8 SPI Kablosu",
+        wiring8Sub: "Lehim / Jumper",
+        wiring2: "Sadece 2 Kablo",
+        wiring2Sub: "Minimum lehim!",
+        tipDim: "İpucu: Bekleme modunda parlaklığı %50'ye kısmak pil ömrünü iki katına (1.5–2 güne) çıkarır.",
+        tipEink: "E-Ink ekran logoyu sıfır pil tüketimiyle tutar — aydınlık mekanlarda haftalarca çalışır.",
+        tipWired: "5V kablolu güç ile pil değiştirmeden 7/24 %100 parlaklıkta çalışır.",
+        xrayWarningJst: "UYARI: Shield V8'de ters kutup koruması yok! JST/XT30 seçeneğini açın.",
+        xraySafeJst: "Koruma aktif: Ters takılamayan JST/XT30 pil kaseti.",
+        xrayIpex: "+ Harici 2.4 GHz Anten (IPEX)",
+        xrayHatch: "Ahşap tabanda mıknatıslı pil kapağı (98×49×24 mm)"
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. HARDWARE DATA MODELS
+    // -----------------------------------------------------------------------
+    const DISPLAYS = {
+      tft40: {
+        id: 'tft40',
+        name: { ru: '4.0" SPI TFT ST7796S (480×320)', tr: '4.0" SPI TFT ST7796S (480×320)' },
+        shortName: '4.0" ST7796S',
+        price1: 1250, price10: 1250,
+        visW: 84, visH: 56, // mm
+        allInOne: false, isEink: false,
+        fitNote: { ru: 'Отличный баланс', tr: 'En iyi uyum' }
+      },
+      tft35: {
+        id: 'tft35',
+        name: { ru: '3.5" SPI TFT ILI9488 (320×480)', tr: '3.5" SPI TFT ILI9488 (320×480)' },
+        shortName: '3.5" ILI9488',
+        price1: 1250, price10: 1250,
+        visW: 73, visH: 49,
+        allInOne: false, isEink: false,
+        fitNote: { ru: 'Шире деревянная рамка', tr: 'Daha geniş ahşap çerçeve' }
+      },
+      tft32: {
+        id: 'tft32',
+        name: { ru: '3.2" SPI TFT ILI9341 (240×320) — Бюджет', tr: '3.2" SPI TFT ILI9341 (240×320) — Ekonomik' },
+        shortName: '3.2" ILI9341',
+        price1: 750, price10: 750,
+        visW: 65, visH: 49,
+        allInOne: false, isEink: false,
+        fitNote: { ru: 'Компактный вариант', tr: 'Kompakt boyut' }
+      },
+      cyd28: {
+        id: 'cyd28',
+        name: { ru: '2.8" Всё в одном (ESP32-2432S028R / CYD)', tr: '2.8" Hepsi Bir Arada (ESP32-2432S028R / CYD)' },
+        shortName: '2.8" CYD (ESP32)',
+        price1: 1260, price10: 1260,
+        visW: 58, visH: 43,
+        allInOne: true, isEink: false,
+        fitNote: { ru: 'Маленький в окне 10×8', tr: '10×8 pencerede küçük' }
+      },
+      aio35: {
+        id: 'aio35',
+        name: { ru: '3.5" Всё в одном (ESP32-48S035) — 10+: 2 080 TL', tr: '3.5" Hepsi Bir Arada (ESP32-48S035) — 10+: 2 080 TL' },
+        shortName: '3.5" ESP32-48S035',
+        price1: 2450, price10: 2080,
+        visW: 73, visH: 49,
+        allInOne: true, isEink: false,
+        fitNote: { ru: 'Моноблок без проводов', tr: 'Kablosuz monoblok' }
+      },
+      eink42: {
+        id: 'eink42',
+        name: { ru: '4.2" E-Ink SPI (400×300, без подсветки)', tr: '4.2" E-Ink SPI (400×300, arka ışıksız)' },
+        shortName: '4.2" E-Ink',
+        price1: 1850, price10: 1850,
+        visW: 85, visH: 64,
+        allInOne: false, isEink: true,
+        fitNote: { ru: 'Идеально в 4:3 окно', tr: '4:3 pencereye tam uyum' }
+      }
+    };
+
+    const MCUS = {
+      wroom: {
+        id: 'wroom',
+        name: { ru: 'ESP32-WROOM-32D (Оптимальный бюджет)', tr: 'ESP32-WROOM-32D (Ekonomik İdeal)' },
+        shortName: 'ESP32-WROOM',
+        price1: 410, price10: 410,
+        needsIpex: false
+      },
+      s3new: {
+        id: 's3new',
+        name: { ru: 'ESP32-S3-DevKitC-1 N16R8 (USB-C, встр. антенна)', tr: 'ESP32-S3-DevKitC-1 N16R8 (USB-C, dahili anten)' },
+        shortName: 'ESP32-S3 N16R8',
+        price1: 673, price10: 572,
+        needsIpex: false
+      },
+      s3owned: {
+        id: 's3owned',
+        name: { ru: 'Ваша ESP32-S3-DevKitC-1 (+ IPEX антенна 80 TL)', tr: 'Mevcut ESP32-S3-DevKitC-1 (+ IPEX Anten 80 TL)' },
+        shortName: 'Owned ESP32-S3',
+        price1: 80, price10: 80,
+        needsIpex: true
+      }
+    };
+
+    const POWERS = {
+      shield18650: {
+        id: 'shield18650',
+        name: { ru: '18650 Battery Shield V8 + 2× 18650 (Orion/Aspilsan)', tr: '18650 Battery Shield V8 + 2× 18650 (Orion/Aspilsan)' },
+        price1: 590, price10: 550,
+        isBattery: true
+      },
+      wired: {
+        id: 'wired',
+        name: { ru: 'Проводное питание 5V (Адаптер + USB-кабель)', tr: 'Kablolu 5V Güç (Adaptör + USB Kablo)' },
+        price1: 200, price10: 200,
+        isBattery: false
+      },
+      powerbank: {
+        id: 'powerbank',
+        name: { ru: 'Сменный мини-пауэрбанк 5000 мА·ч', tr: 'Değiştirilebilir Mini Powerbank 5000 mAh' },
+        price1: 380, price10: 380,
+        isBattery: false
+      }
+    };
+
+    const PRESETS = [
+      {
+        id: 'optimal40',
+        title: { ru: '4.0" Оптимальный', tr: '4.0" İdeal Paket' },
+        sub: { ru: 'ESP32-WROOM + 2×18650', tr: 'ESP32-WROOM + 2×18650' },
+        badge: { ru: 'Хит', tr: 'Önerilen' },
+        display: 'tft40', mcu: 'wroom', power: 'shield18650'
+      },
+      {
+        id: 'aio35',
+        title: { ru: '3.5" Всё в одном', tr: '3.5" Hepsi Bir Arada' },
+        sub: { ru: 'ESP32-48S035 (2 провода)', tr: 'ESP32-48S035 (2 kablo)' },
+        badge: { ru: 'Простота', tr: 'Kolay Montaj' },
+        display: 'aio35', mcu: 'wroom', power: 'shield18650'
+      },
+      {
+        id: 'cyd28',
+        title: { ru: '2.8" Бюджет CYD', tr: '2.8" Ekonomik CYD' },
+        sub: { ru: 'Моноблок ESP32', tr: 'Dahili ESP32' },
+        badge: { ru: 'Минимум TL', tr: 'En Ucuz' },
+        display: 'cyd28', mcu: 'wroom', power: 'shield18650'
+      },
+      {
+        id: 'protoS3',
+        title: { ru: 'Прототип на вашей S3', tr: 'Mevcut S3 Prototip' },
+        sub: { ru: '4.0" TFT + IPEX антенна', tr: '4.0" TFT + IPEX Anten' },
+        badge: { ru: 'Тест', tr: 'Prototip' },
+        display: 'tft40', mcu: 's3owned', power: 'shield18650'
+      },
+      {
+        id: 'eink42',
+        title: { ru: '4.2" E-Ink Чернила', tr: '4.2" E-Ink Mürekkep' },
+        sub: { ru: 'Недели без зарядки', tr: 'Haftalarca Pil Ömrü' },
+        badge: { ru: 'Бумага', tr: 'Kağıt Görünüm' },
+        display: 'eink42', mcu: 'wroom', power: 'shield18650'
+      }
+    ];
+
+    // Turkey Procurement Catalog (All exact links included)
+    const CATALOG = [
+      {
+        cat: 'screens',
+        title: '4.0" SPI TFT (ST7796S, 480×320)',
+        price: '~1 140 – 1 520 TL',
+        desc: {
+          ru: 'Плата 108×62 мм, видимая область 84×56 мм. Лучшее попадание в окно 10×8 см, яркий, с тачскрином и SD-слотом.',
+          tr: 'Kart 108×62 mm, aktif alan 84×56 mm. 10×8 cm pencereye en iyi uyum, parlak, dokunmatik ve SD kart yuvalı.'
+        },
+        links: [
+          { label: 'Meon Otomasyon', url: 'https://www.meonotomasyon.com/urun/spi-tft-ekran-4-inc-dokunmatik-lcd-modulu-st7796s-480x320' },
+          { label: 'Hiber', url: 'https://www.hiber.com.tr/en-gb/4-0-inch-480x320-st7796s-spi-touch-tft-lcd-display-module' },
+          { label: 'Komponentci', url: 'https://www.komponentci.net/spi-tft-4-dokunmatik-lcd-ekran-modulu-st7796s-pmu61891' }
+        ]
+      },
+      {
+        cat: 'screens',
+        title: '3.5" SPI TFT (ILI9488, 320×480)',
+        price: '~1 250 – 1 500 TL',
+        desc: {
+          ru: 'Плата 98×56 мм. Чуть компактнее 4-дюймового, но то же чёткое разрешение 320×480.',
+          tr: 'Kart 98×56 mm. 4 inç modele göre biraz daha kompakt, aynı keskin 320×480 çözünürlük.'
+        },
+        links: [
+          { label: 'Motorobit', url: 'https://www.motorobit.com/35-ili9488-dokunmatik-lcd-ekran-spi-320x480' },
+          { label: 'Trendyol', url: 'https://www.trendyol.com/sensor-modul/3-5-inc-tft-lcd-dokunmatik-ekran-modulu-ili9488-320x480-spi-arduino-uyumlu-dokunmatik-kalem-dahil-p-1143597209' }
+        ]
+      },
+      {
+        cat: 'screens',
+        title: '3.2" SPI TFT (ILI9341, 240×320)',
+        price: { ru: 'Бюджетный сегмент (~750 TL)', tr: 'Ekonomik segment (~750 TL)' },
+        desc: {
+          ru: 'Самый дешёвый вариант среди крупных SPI-экранов, подходит для компактной подставки.',
+          tr: 'Büyük SPI ekranlar arasında en uygun fiyatlı seçenek, kompakt peçetelikler için ideal.'
+        },
+        links: [
+          { label: 'Robiz.net', url: 'https://robiz.net/3.2lcd' }
+        ]
+      },
+      {
+        cat: 'screens',
+        title: '2.8" All-in-One (ESP32-2432S028R / CYD)',
+        price: '~1 240 – 1 285 TL',
+        desc: {
+          ru: 'Экран + ESP32 уже на одной плате! Меньше 10×8 см, зато не нужна отдельная плата и пайка проводов.',
+          tr: 'Ekran + ESP32 tek kartta! 10×8 cm pencereden küçük ama ekstra kart ve kablo lehimi gerektirmez.'
+        },
+        links: [
+          { label: 'Robolink Market', url: 'https://www.robolinkmarket.com/esp32-fiyat' }
+        ]
+      },
+      {
+        cat: 'screens',
+        title: '3.5" All-in-One (ESP32-48S035)',
+        price: '~2 450 TL (10+: ~2 080 TL)',
+        desc: {
+          ru: 'Готовый 3.5" экран с распаянной ESP32 — идеальный вариант для тиража подставок без пучка проводов.',
+          tr: 'Üzerinde ESP32 bulunan hazır 3.5" ekran — kablo karmaşası olmadan seri üretim için mükemmel.'
+        },
+        links: [
+          { label: 'Robiz.net', url: 'https://robiz.net/esp3248S035' }
+        ]
+      },
+      {
+        cat: 'boards',
+        title: 'ESP32-S3-DevKitC-1 N16R8',
+        price: '673 TL (10+: 572 TL) – 873 TL',
+        desc: {
+          ru: '16 MB Flash + 8 MB PSRAM, USB Type-C и встроенная Wi-Fi антенна (внешнюю докупать не нужно).',
+          tr: '16 MB Flash + 8 MB PSRAM, USB Type-C ve dahili Wi-Fi anteni (harici anten gerekmez).'
+        },
+        links: [
+          { label: 'Robiz.net', url: 'https://robiz.net/esp32s3n16r8' },
+          { label: 'Robolink Market', url: 'https://www.robolinkmarket.com/esp32-s3-n16r8-wifi-ve-bluetooth-gelistirme-karti' },
+          { label: 'Devremarkt', url: 'https://www.devremarkt.com/esp32-s3-devkitc-1-n16r8-modul-P111' },
+          { label: 'Hiber', url: 'https://www.hiber.com.tr/esp32-s3-devkit-dahili-antenli-wifi-ble-50-ch343p-gelistirme-karti' }
+        ]
+      },
+      {
+        cat: 'boards',
+        title: 'ESP32-WROOM-32D (Budget)',
+        price: '380 – 445 TL',
+        desc: {
+          ru: 'Почти в 2 раза дешевле S3. Для вывода логотипа и счёта на SPI-экран по Wi-Fi мощности более чем достаточно.',
+          tr: 'S3 modelinin neredeyse yarı fiyatına. Wi-Fi üzerinden logo ve hesap göstermek için fazlasıyla yeterli.'
+        },
+        links: [
+          { label: 'Robotistan', url: 'https://www.robotistan.com/esp32-wroom-32d-gelistirme-karti' },
+          { label: 'Motorobit', url: 'https://www.motorobit.com/arama?q=esp32-wroom' }
+        ]
+      },
+      {
+        cat: 'power',
+        title: '18650 Battery Shield V8 (2-cell)',
+        price: '234 – 247 TL (Robiz: 398 / 338 TL)',
+        desc: {
+          ru: 'Размер 98×49×24 мм. Вмещает 2× 18650, выдаёт стабильные 5V, есть выключатель. Нет защиты от переполюсовки!',
+          tr: 'Boyut 98×49×24 mm. 2 adet 18650 alır, sabit 5V çıkış ve açma/kapama anahtarı sunar. Ters kutup koruması yoktur!'
+        },
+        links: [
+          { label: 'Direnc.net', url: 'https://www.direnc.net/18650-lityum-pil-yuvasi-v8-mikro-usb-esp32' },
+          { label: 'Robotistan', url: 'https://www.robotistan.com/2-18650-lityum-pil-yuvasi' },
+          { label: 'Robiz.net', url: 'https://robiz.net/battershieldv8' }
+        ]
+      },
+      {
+        cat: 'power',
+        title: '18650 Batteries (Orion 3200 / Aspilsan 2900)',
+        price: '~312 – 395 TL / пара (çift)',
+        desc: {
+          ru: 'Честная ёмкость! Избегайте фейковых банок 5200+ мА·ч. Aspilsan выгоднее брать пачками по 10 шт. (~1 560 TL).',
+          tr: 'Gerçek kapasite! Sahte 5200+ mAh pillerden kaçının. Yerli Aspilsan 10\'lu paketlerde çok avantajlıdır (~1 560 TL).'
+        },
+        links: [
+          { label: 'Robotistan (Orion 18650)', url: 'https://www.robotistan.com/18650-li-ion-pil' }
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    const state = {
+      lang: 'ru',
+      presetId: 'optimal40',
+      viewMode: 'exterior', // 'exterior' | 'inside'
+      screenContent: 'logo', // 'logo' | 'bill'
+      brightness: 100, // 100 | 50
+      qty: 10,
+      display: 'tft40',
+      mcu: 'wroom',
+      power: 'shield18650',
+      wood: true,
+      woodPrice: 200,
+      wiring: true,
+      wiringPrice: 100,
+      rotation: true,
+      jst: false,
+      chargers: true,
+      catalogFilter: 'all'
+    };
+
+    // Helper: Format TL
+    function fmtTL(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' TL';
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. STATE MUTATORS
+    // -----------------------------------------------------------------------
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btnLangRU').className = lang === 'ru'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-amber-500 text-espresso-950 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-cream-200 hover:text-white';
+      document.getElementById('btnLangTR').className = lang === 'tr'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-amber-500 text-espresso-950 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-cream-200 hover:text-white';
+
+      applyTranslations();
+      populateDropdowns();
+      renderAll();
+    }
+
+    function applyPreset(presetId) {
+      const p = PRESETS.find(x => x.id === presetId);
+      if (!p) return;
+      state.presetId = presetId;
+      state.display = p.display;
+      state.mcu = p.mcu;
+      state.power = p.power;
+      syncControlsFromState();
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      renderMockup();
+    }
+
+    function setScreenContent(content) {
+      state.screenContent = content;
+      renderMockup();
+    }
+
+    function setBrightness(val) {
+      state.brightness = val;
+      renderMockup();
+    }
+
+    function setQuantity(val) {
+      let n = parseInt(val, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      if (n > 50) n = 50;
+      state.qty = n;
+      document.getElementById('qtySlider').value = n;
+      document.getElementById('qtyNumber').value = n;
+      renderCalculator();
+    }
+
+    function onControlChange() {
+      state.display = document.getElementById('selectDisplay').value;
+      state.mcu = document.getElementById('selectMcu').value;
+      state.power = document.getElementById('selectPower').value;
+      state.wood = document.getElementById('chkWood').checked;
+      state.woodPrice = Math.max(0, parseInt(document.getElementById('priceWood').value, 10) || 0);
+      state.wiring = document.getElementById('chkWiring').checked;
+      state.wiringPrice = Math.max(0, parseInt(document.getElementById('priceWiring').value, 10) || 0);
+      state.rotation = document.getElementById('chkRotation').checked;
+      state.jst = document.getElementById('chkJst').checked;
+      state.chargers = document.getElementById('chkChargers').checked;
+
+      // Match preset highlight if exact match
+      const matched = PRESETS.find(p =>
+        p.display === state.display &&
+        (DISPLAYS[state.display].allInOne || p.mcu === state.mcu) &&
+        p.power === state.power
+      );
+      state.presetId = matched ? matched.id : null;
+
+      renderAll();
+    }
+
+    function setCatalogFilter(cat) {
+      state.catalogFilter = cat;
+      ['all', 'screens', 'boards', 'power'].forEach(c => {
+        const btn = document.getElementById('cat' + c.charAt(0).toUpperCase() + c.slice(1));
+        btn.className = c === cat
+          ? 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-espresso-900 text-white transition-all'
+          : 'cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-espresso-700 hover:bg-cream-100 transition-all';
+      });
+      renderCatalog();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. RENDERING FUNCTIONS
+    // -----------------------------------------------------------------------
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function populateDropdowns() {
+      const lang = state.lang;
+      const selDisp = document.getElementById('selectDisplay');
+      selDisp.innerHTML = Object.values(DISPLAYS).map(d =>
+        `<option value="${d.id}">${d.name[lang]} — ${fmtTL(d.price1)}</option>`
+      ).join('');
+
+      const selMcu = document.getElementById('selectMcu');
+      selMcu.innerHTML = Object.values(MCUS).map(m =>
+        `<option value="${m.id}">${m.name[lang]} — ${fmtTL(m.price1)}</option>`
+      ).join('');
+
+      const selPow = document.getElementById('selectPower');
+      selPow.innerHTML = Object.values(POWERS).map(p =>
+        `<option value="${p.id}">${p.name[lang]} — ${fmtTL(p.price1)}</option>`
+      ).join('');
+
+      syncControlsFromState();
+    }
+
+    function syncControlsFromState() {
+      document.getElementById('selectDisplay').value = state.display;
+      document.getElementById('selectMcu').value = state.mcu;
+      document.getElementById('selectPower').value = state.power;
+      document.getElementById('qtySlider').value = state.qty;
+      document.getElementById('qtyNumber').value = state.qty;
+    }
+
+    function renderPresets() {
+      const lang = state.lang;
+      const container = document.getElementById('presetButtons');
+      container.innerHTML = PRESETS.map(p => {
+        const active = state.presetId === p.id;
+        return `
+          <button onclick="applyPreset('${p.id}')" class="text-left p-3 rounded-2xl border transition-all ${
+            active
+              ? 'bg-espresso-950 text-white border-espresso-950 shadow-md ring-2 ring-amber-400/60'
+              : 'bg-white text-espresso-950 border-cream-200 hover:border-amber-400 hover:bg-amber-50/40'
+          }">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="font-display font-bold text-xs sm:text-sm leading-tight">${p.title[lang]}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                active ? 'bg-amber-500 text-espresso-950' : 'bg-cream-100 text-espresso-700'
+              }">${p.badge[lang]}</span>
+            </div>
+            <div class="text-[11px] ${active ? 'text-cream-200/80' : 'text-espresso-700/75'}">${p.sub[lang]}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMockup() {
+      const dict = I18N[state.lang];
+      const disp = DISPLAYS[state.display];
+      const mcu = MCUS[state.mcu];
+      const pow = POWERS[state.power];
+
+      // Toggle Exterior vs Inside buttons
+      document.getElementById('viewExteriorBtn').className = state.viewMode === 'exterior'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-espresso-900 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100';
+      document.getElementById('viewInsideBtn').className = state.viewMode === 'inside'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-sky-700 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100';
+
+      document.getElementById('mockupExterior').classList.toggle('hidden', state.viewMode !== 'exterior');
+      document.getElementById('mockupInside').classList.toggle('hidden', state.viewMode !== 'inside');
+      document.getElementById('screenContentControls').classList.toggle('hidden', state.viewMode !== 'exterior');
+      document.getElementById('brightnessControls').classList.toggle('hidden', state.viewMode !== 'exterior' || disp.isEink);
+
+      // Content buttons
+      document.getElementById('contentLogoBtn').className = state.screenContent === 'logo'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-espresso-950'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100';
+      document.getElementById('contentBillBtn').className = state.screenContent === 'bill'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-500 text-espresso-950'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100';
+
+      // Brightness buttons
+      document.getElementById('bright100Btn').className = state.brightness === 100
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-amber-100 text-amber-900'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100';
+      document.getElementById('bright50Btn').className = state.brightness === 50
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-100 text-emerald-900'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-espresso-700 hover:bg-cream-100';
+
+      // Proportional Screen Sizing (Scale: 2.6px per mm inside 260x208px 100x80mm window)
+      const scale = 2.6;
+      const pxW = Math.round(disp.visW * scale);
+      const pxH = Math.round(disp.visH * scale);
+      const screenEl = document.getElementById('dynamicScreenFrame');
+      screenEl.style.width = pxW + 'px';
+      screenEl.style.height = pxH + 'px';
+      screenEl.className = `transition-screen relative rounded-lg overflow-hidden border-[3px] border-neutral-900 flex flex-col justify-between p-2.5 select-none ${
+        disp.isEink ? 'eink-surface' : 'tft-surface'
+      }`;
+      screenEl.style.filter = (!disp.isEink && state.brightness === 50) ? 'brightness(0.65)' : 'brightness(1)';
+
+      // Render Screen Content (Logo or Bill)
+      const isCompact = disp.visW < 68;
+      if (state.screenContent === 'logo') {
+        screenEl.innerHTML = `
+          <div class="flex items-center justify-between text-[8px] opacity-60 font-mono">
+            <span>Wi-Fi ●</span>
+            <span>${disp.isEink ? 'E-INK' : (state.brightness + '%')}</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center my-auto">
+            <div class="${isCompact ? 'w-7 h-7' : 'w-10 h-10'} rounded-full border-2 ${disp.isEink ? 'border-neutral-800' : 'border-amber-400'} flex items-center justify-center mb-1">
+              <span class="font-display font-extrabold ${isCompact ? 'text-xs' : 'text-sm'} ${disp.isEink ? 'text-neutral-900' : 'text-amber-400'}">AB</span>
+            </div>
+            <div class="font-display font-extrabold tracking-widest ${isCompact ? 'text-[10px]' : 'text-xs'}">ALBA BISTRO</div>
+            <div class="text-[8px] tracking-wider opacity-75 uppercase">${dict.logoSub}</div>
+          </div>
+          <div class="text-center text-[8px] opacity-60">${dict.logoWelcome}</div>
+        `;
+      } else {
+        screenEl.innerHTML = `
+          <div class="flex items-center justify-between border-b ${disp.isEink ? 'border-neutral-400' : 'border-white/15'} pb-1">
+            <span class="font-bold text-[9px] ${disp.isEink ? 'text-neutral-900' : 'text-amber-400'}">${dict.billTable}</span>
+            <span class="text-[8px] opacity-75 font-mono">${dict.billTitle}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 my-auto py-1">
+            <div class="flex-1 space-y-0.5 ${isCompact ? 'text-[8px]' : 'text-[9px]'} leading-tight">
+              <div class="flex justify-between"><span>${dict.billItem1}</span><span class="font-mono">890</span></div>
+              <div class="flex justify-between"><span>${dict.billItem2}</span><span class="font-mono">350</span></div>
+              <div class="flex justify-between"><span>${dict.billItem3}</span><span class="font-mono">240</span></div>
+            </div>
+            <!-- Crisp SVG QR Code -->
+            <div class="p-1 rounded bg-white shrink-0">
+              <svg class="${isCompact ? 'w-7 h-7' : 'w-9 h-9'} text-neutral-950" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h3v2h-3v-2zm-4 2h2v3h-2v-3zm4 1h3v2h-3v-2zm-2-1h2v1h-2v-1z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="flex items-center justify-between border-t ${disp.isEink ? 'border-neutral-400' : 'border-white/15'} pt-1">
+            <span class="text-[8px] opacity-75">${dict.billScan}</span>
+            <span class="font-mono font-bold ${isCompact ? 'text-[10px]' : 'text-xs'} ${disp.isEink ? 'text-neutral-900' : 'text-emerald-400'}">${dict.billTotal} 1 480 TL</span>
+          </div>
+        `;
+      }
+
+      // Window Fit Percentage
+      const fitPct = Math.round(((disp.visW * disp.visH) / (100 * 80)) * 100);
+      document.getElementById('mockupModelCaption').textContent = `${disp.shortName} (${disp.visW}×${disp.visH} мм)`;
+      document.getElementById('mockupFitBadge').textContent = fitPct + '%';
+
+      // Render X-Ray Cutaway Diagram
+      document.getElementById('xrayWireBadge').textContent = disp.allInOne ? dict.wiring2 : dict.wiring8;
+      let xrayHtml = '';
+      if (disp.allInOne) {
+        xrayHtml += `
+          <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/40">
+            <div class="font-bold text-emerald-300 flex justify-between">
+              <span>${disp.shortName}</span>
+              <span class="font-mono text-[10px]">All-in-One PCB</span>
+            </div>
+            <div class="text-[11px] text-sky-100/80 mt-1">${dict.wiring2} (+5V / GND) → ${dict.wiring2Sub}</div>
+          </div>
+        `;
+      } else {
+        xrayHtml += `
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40">
+              <div class="font-bold text-sky-200">${disp.shortName}</div>
+              <div class="text-[10px] font-mono text-sky-300 mt-0.5">SPI 14-pin</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40">
+              <div class="font-bold text-amber-200">${mcu.shortName}</div>
+              <div class="text-[10px] font-mono text-amber-300 mt-0.5">${mcu.needsIpex ? dict.xrayIpex : 'Wi-Fi PCB Ant.'}</div>
+            </div>
+          </div>
+          <div class="text-center font-mono text-[10px] text-sky-300/90 py-0.5">
+            ═══ 8× SPI (VCC, GND, CS, RST, DC, MOSI, SCK, LED) ═══
+          </div>
+        `;
+      }
+
+      if (pow.id === 'shield18650') {
+        xrayHtml += `
+          <div class="p-3 rounded-xl bg-slate-800/90 border ${state.jst ? 'border-emerald-400/50' : 'border-amber-400/60'}">
+            <div class="flex justify-between font-bold text-xs">
+              <span class="text-white">18650 Battery Shield V8</span>
+              <span class="font-mono text-amber-300">2× 18650</span>
+            </div>
+            <div class="text-[10px] text-slate-300 mt-1">${dict.xrayHatch}</div>
+            <div class="mt-2 px-2 py-1 rounded text-[10px] font-semibold ${state.jst ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200'}">
+              ${state.jst ? dict.xraySafeJst : dict.xrayWarningJst}
+            </div>
+          </div>
+        `;
+      } else if (pow.id === 'wired') {
+        xrayHtml += `
+          <div class="p-3 rounded-xl bg-sky-900/50 border border-sky-400/40 flex items-center justify-between">
+            <span class="font-bold text-sky-200">5V USB Cable (L-Plug)</span>
+            <span class="font-mono text-[10px] text-emerald-300">24/7 Power</span>
+          </div>
+        `;
+      } else {
+        xrayHtml += `
+          <div class="p-3 rounded-xl bg-indigo-900/50 border border-indigo-400/40 flex items-center justify-between">
+            <span class="font-bold text-indigo-200">Mini Powerbank 5000 mAh</span>
+            <span class="font-mono text-[10px] text-sky-300">USB-A → ESP32</span>
+          </div>
+        `;
+      }
+      document.getElementById('xrayDiagram').innerHTML = xrayHtml;
+
+      // Update Live Spec Badges
+      document.getElementById('specConfigTitle').textContent = disp.allInOne
+        ? disp.shortName
+        : `${disp.shortName} + ${mcu.shortName}`;
+      document.getElementById('specConfigNote').textContent = `${disp.fitNote[state.lang]} • ${pow.name[state.lang]}`;
+
+      document.getElementById('specFitValue').textContent = `${disp.visW}×${disp.visH} мм (${fitPct}%)`;
+      document.getElementById('specFitSub').textContent = disp.fitNote[state.lang];
+
+      document.getElementById('specWiringValue').textContent = disp.allInOne ? dict.wiring2 : dict.wiring8;
+      document.getElementById('specWiringSub').textContent = disp.allInOne ? dict.wiring2Sub : dict.wiring8Sub;
+
+      document.getElementById('specNightValue').textContent = disp.isEink ? dict.nightNo : dict.nightYes;
+      document.getElementById('specNightValue').className = `font-display font-bold text-lg mt-0.5 ${disp.isEink ? 'text-rose-600' : 'text-emerald-700'}`;
+      document.getElementById('specNightSub').textContent = disp.isEink ? dict.nightNoSub : dict.nightYesSub;
+
+      // Runtime & Gauge
+      let rtVal = '', rtSub = '', gaugePct = 50, gaugeLabel = '', tip = dict.tipDim;
+      if (pow.id === 'wired') {
+        rtVal = dict.wiredText; rtSub = dict.wiredSub; gaugePct = 100; gaugeLabel = '∞'; tip = dict.tipWired;
+      } else if (disp.isEink) {
+        rtVal = state.lang === 'ru' ? '1.5–2 мес.' : '1.5–2 ay';
+        rtSub = dict.einkSub; gaugePct = 98; gaugeLabel = rtVal; tip = dict.tipEink;
+      } else if (pow.id === 'powerbank') {
+        rtVal = state.brightness === 50 ? '25–30 ч' : '14–16 ч';
+        if (state.lang === 'tr') rtVal = rtVal.replace('ч', 'sa');
+        rtSub = dict.powerbankSub; gaugePct = state.brightness === 50 ? 60 : 35; gaugeLabel = rtVal;
+      } else {
+        rtVal = state.brightness === 50 ? '36–40 ч' : '18–20 ч';
+        if (state.lang === 'tr') rtVal = rtVal.replace('ч', 'sa');
+        rtSub = state.brightness === 50 ? dict.batt50Sub : dict.batt100Sub;
+        gaugePct = state.brightness === 50 ? 75 : 42;
+        gaugeLabel = state.brightness === 50
+          ? (state.lang === 'ru' ? '1.5–2 дня' : '1.5–2 gün')
+          : (state.lang === 'ru' ? '1 рабочий день' : '1 iş günü');
+      }
+      document.getElementById('specRuntimeValue').textContent = rtVal;
+      document.getElementById('specRuntimeSub').textContent = rtSub;
+      document.getElementById('batteryGaugeBar').style.width = gaugePct + '%';
+      document.getElementById('gaugePercentText').textContent = gaugeLabel;
+      document.getElementById('batteryTipText').textContent = tip;
+    }
+
+    function calculateCosts() {
+      const isBulk = state.qty >= 10;
+      const disp = DISPLAYS[state.display];
+      const mcu = MCUS[state.mcu];
+      const pow = POWERS[state.power];
+
+      const pDisp = isBulk ? disp.price10 : disp.price1;
+      const pDispRetail = disp.price1;
+
+      const pMcu = disp.allInOne ? 0 : (isBulk ? mcu.price10 : mcu.price1);
+      const pMcuRetail = disp.allInOne ? 0 : mcu.price1;
+
+      const pPow = isBulk ? pow.price10 : pow.price1;
+      const pPowRetail = pow.price1;
+
+      const pWood = state.wood ? state.woodPrice : 0;
+      const pWire = state.wiring ? state.wiringPrice : 0;
+      const pJst = (pow.isBattery && state.jst) ? 80 : 0;
+
+      const unitBase = pDisp + pMcu + pPow + pWood + pWire + pJst;
+      const unitBaseRetail = pDispRetail + pMcuRetail + pPowRetail + pWood + pWire + pJst;
+
+      const pRot = (pow.isBattery && state.rotation) ? (isBulk ? 312 : 350) : 0;
+      const pRotRetail = (pow.isBattery && state.rotation) ? 350 : 0;
+
+      const unitFull = unitBase + pRot;
+
+      const chargerCount = Math.ceil(state.qty / 4);
+      const infraCost = (pow.isBattery && state.chargers) ? (chargerCount * 550) : 0;
+
+      const grandTotal = (unitFull * state.qty) + infraCost;
+      const grandTotalRetail = ((unitBaseRetail + pRotRetail) * state.qty) + infraCost;
+      const savings = Math.max(0, grandTotalRetail - grandTotal);
+
+      return {
+        isBulk, pDisp, pMcu, pPow, pWoodTotal: pWood + pWire + pJst,
+        unitBase, unitFull, pRot, chargerCount, infraCost, grandTotal, savings
+      };
+    }
+
+    function renderCalculator() {
+      const dict = I18N[state.lang];
+      const disp = DISPLAYS[state.display];
+      const pow = POWERS[state.power];
+      const c = calculateCosts();
+
+      // Disable MCU selector if All-in-One
+      document.getElementById('selectMcu').disabled = disp.allInOne;
+      document.getElementById('mcuBuiltinBadge').classList.toggle('hidden', !disp.allInOne);
+
+      // Show/Hide Battery-specific addons
+      document.getElementById('rowRotationBatt').classList.toggle('hidden', !pow.isBattery);
+      document.getElementById('rowJstProtection').classList.toggle('hidden', !pow.isBattery);
+      document.getElementById('rowBarChargers').classList.toggle('hidden', !pow.isBattery);
+      document.getElementById('rowUnitWithRot').classList.toggle('hidden', !pow.isBattery || !state.rotation);
+      document.getElementById('rowInfraTotal').classList.toggle('hidden', !pow.isBattery || !state.chargers);
+
+      // Wholesale badge
+      const wb = document.getElementById('wholesaleBadge');
+      wb.className = c.isBulk
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-cream-100 text-espresso-700';
+      wb.innerHTML = c.isBulk ? `✓ ${dict.wholesaleActive}` : dict.wholesaleInactive;
+
+      // Dynamic labels
+      document.getElementById('priceRotationLabel').textContent = '+' + fmtTL(c.isBulk ? 312 : 350);
+      document.getElementById('chargerCountDesc').textContent = state.lang === 'ru'
+        ? `Авторасчёт: ${c.chargerCount} шт. (1 зарядка на каждые 4 столика)`
+        : `Otomatik: ${c.chargerCount} adet (her 4 masa için 1 şarj cihazı)`;
+      document.getElementById('priceChargerLabel').textContent = fmtTL(c.chargerCount * 550);
+
+      // Summary Card
+      document.getElementById('summaryQtySubtitle').textContent = state.lang === 'ru'
+        ? `Партия: ${state.qty} шт.`
+        : `Toplam: ${state.qty} masa`;
+
+      const savBadge = document.getElementById('summarySavingsBadge');
+      if (c.savings > 0) {
+        savBadge.classList.remove('hidden');
+        savBadge.textContent = `−${fmtTL(c.savings)} ${state.lang === 'ru' ? 'опт' : 'indirim'}`;
+      } else {
+        savBadge.classList.add('hidden');
+      }
+
+      document.getElementById('outUnitBase').textContent = fmtTL(c.unitBase);
+      document.getElementById('outUnitFull').textContent = fmtTL(c.unitFull);
+      document.getElementById('outInfra').textContent = fmtTL(c.infraCost);
+      document.getElementById('outGrandTotal').textContent = fmtTL(c.grandTotal);
+      document.getElementById('specPricePill').textContent = '~' + fmtTL(c.unitBase);
+
+      // Stacked Bar
+      const total = Math.max(1, c.unitBase);
+      document.getElementById('barDisplay').style.width = ((c.pDisp / total) * 100) + '%';
+      document.getElementById('barMcu').style.width = ((c.pMcu / total) * 100) + '%';
+      document.getElementById('barPower').style.width = ((c.pPow / total) * 100) + '%';
+      document.getElementById('barWood').style.width = ((c.pWoodTotal / total) * 100) + '%';
+
+      document.getElementById('valDisplay').textContent = fmtTL(c.pDisp);
+      document.getElementById('valMcu').textContent = fmtTL(c.pMcu);
+      document.getElementById('valPower').textContent = fmtTL(c.pPow);
+      document.getElementById('valWood').textContent = fmtTL(c.pWoodTotal);
+    }
+
+    function renderComparisonTable() {
+      const lang = state.lang;
+      const rows = [
+        {
+          name: { ru: '4.0" Оптимальный (WROOM)', tr: '4.0" İdeal (WROOM)' },
+          fit: '84×56 мм (59%)',
+          night: { ru: 'Да (яркий TFT)', tr: 'Evet (parlak TFT)' },
+          asm: { ru: '8 проводов SPI', tr: '8 SPI kablo' },
+          bat: { ru: '18–40 ч', tr: '18–40 sa' },
+          price: '2 550 / 2 510 TL',
+          best: { ru: 'Лучший баланс цены и размера', tr: 'En iyi fiyat/boyut dengesi' },
+          preset: 'optimal40'
+        },
+        {
+          name: { ru: '3.5" Всё в одном (48S035)', tr: '3.5" Hepsi Bir Arada (48S035)' },
+          fit: '73×49 мм (45%)',
+          night: { ru: 'Да (яркий TFT)', tr: 'Evet (parlak TFT)' },
+          asm: { ru: '2 провода (легко)', tr: '2 kablo (kolay)' },
+          bat: { ru: '18–40 ч', tr: '18–40 sa' },
+          price: '3 340 / 2 930 TL',
+          best: { ru: 'Быстрая сборка партии от 10 шт.', tr: '10+ adet hızlı seri montaj' },
+          preset: 'aio35'
+        },
+        {
+          name: { ru: '2.8" Бюджет (CYD)', tr: '2.8" Ekonomik (CYD)' },
+          fit: '58×43 мм (31%)',
+          night: { ru: 'Да (яркий TFT)', tr: 'Evet (parlak TFT)' },
+          asm: { ru: '2 провода (легко)', tr: '2 kablo (kolay)' },
+          bat: { ru: '22–45 ч', tr: '22–45 sa' },
+          price: '2 150 / 2 110 TL',
+          best: { ru: 'Минимальный бюджет + моноблок', tr: 'En düşük bütçe + monoblok' },
+          preset: 'cyd28'
+        },
+        {
+          name: { ru: 'Прототип на вашей S3', tr: 'Mevcut S3 Prototip' },
+          fit: '84×56 мм (59%)',
+          night: { ru: 'Да (яркий TFT)', tr: 'Evet (parlak TFT)' },
+          asm: { ru: '8 SPI + IPEX ант.', tr: '8 SPI + IPEX ant.' },
+          bat: { ru: '18–40 ч', tr: '18–40 sa' },
+          price: '2 220 / — TL',
+          best: { ru: 'Тест 1-го образца на вашей плате', tr: 'Elinizdeki kartla ilk prototip' },
+          preset: 'protoS3'
+        },
+        {
+          name: { ru: '4.2" E-Ink (Чернила)', tr: '4.2" E-Ink (Mürekkep)' },
+          fit: '85×64 мм (68%)',
+          night: { ru: 'Нет подсветки', tr: 'Arka ışık yok' },
+          asm: { ru: '8 проводов SPI', tr: '8 SPI kablo' },
+          bat: { ru: '1.5–2 месяца', tr: '1.5–2 ay' },
+          price: '3 150 / 3 110 TL',
+          best: { ru: 'Светлые залы, редкая зарядка', tr: 'Aydınlık mekanlar, uzun pil' },
+          preset: 'eink42'
+        }
+      ];
+
+      document.getElementById('comparisonTableBody').innerHTML = rows.map(r => `
+        <tr onclick="applyPreset('${r.preset}')" class="hover:bg-amber-50/60 cursor-pointer transition-colors ${state.presetId === r.preset ? 'bg-amber-50/80' : ''}">
+          <td class="py-3.5 px-5 font-semibold text-espresso-950">${r.name[lang]}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-espresso-800">${r.fit}</td>
+          <td class="py-3.5 px-4 text-xs">${r.night[lang]}</td>
+          <td class="py-3.5 px-4 text-xs font-medium">${r.asm[lang]}</td>
+          <td class="py-3.5 px-4 font-mono text-xs font-semibold text-emerald-700">${r.bat[lang]}</td>
+          <td class="py-3.5 px-4 font-mono text-xs font-bold text-espresso-950">${r.price}</td>
+          <td class="py-3.5 px-5 text-xs text-espresso-700">${r.best[lang]}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCatalog() {
+      const lang = state.lang;
+      const items = state.catalogFilter === 'all'
+        ? CATALOG
+        : CATALOG.filter(i => i.cat === state.catalogFilter);
+
+      document.getElementById('catalogGrid').innerHTML = items.map(item => {
+        const priceText = typeof item.price === 'string' ? item.price : item.price[lang];
+        const catColor = item.cat === 'screens'
+          ? 'bg-amber-100 text-amber-800'
+          : item.cat === 'boards'
+            ? 'bg-sky-100 text-sky-800'
+            : 'bg-emerald-100 text-emerald-800';
+        const catLabel = item.cat === 'screens'
+          ? I18N[lang].catScreens
+          : item.cat === 'boards'
+            ? I18N[lang].catBoards
+            : I18N[lang].catPower;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-cream-200 shadow-sm flex flex-col justify-between gap-4 hover:border-amber-300 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase ${catColor}">${catLabel}</span>
+                <span class="font-mono font-bold text-xs text-espresso-950">${priceText}</span>
+              </div>
+              <h3 class="font-display font-bold text-sm text-espresso-950">${item.title}</h3>
+              <p class="text-xs text-espresso-700/85 mt-1.5 leading-relaxed">${item.desc[lang]}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-cream-100">
+              ${item.links.map(l => `
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-espresso-900 hover:text-white text-espresso-900 text-xs font-semibold transition-colors">
+                  <span>${l.label}</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path>
+                  </svg>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderPresets();
+      renderMockup();
+      renderCalculator();
+      renderComparisonTable();
+      renderCatalog();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. COPY TO CLIPBOARD (iFrame Safe via execCommand)
+    // -----------------------------------------------------------------------
+    function copyEstimate() {
+      const lang = state.lang;
+      const disp = DISPLAYS[state.display];
+      const mcu = MCUS[state.mcu];
+      const pow = POWERS[state.power];
+      const c = calculateCosts();
+
+      const text = lang === 'ru'
+        ? `Смета: Умная деревянная подставка (${state.qty} шт.)\n` +
+          `• Экран: ${disp.name.ru} (${fmtTL(c.pDisp)})\n` +
+          `• Плата: ${disp.allInOne ? 'Встроена (0 TL)' : mcu.name.ru + ' (' + fmtTL(c.pMcu) + ')'}\n` +
+          `• Питание: ${pow.name.ru} (${fmtTL(c.pPow)})\n` +
+          `• Дерево и сборка: ${fmtTL(c.pWoodTotal)}\n` +
+          `• 1 столик (база): ${fmtTL(c.unitBase)}\n` +
+          (pow.isBattery && state.rotation ? `• 1 столик (со сменными батареями): ${fmtTL(c.unitFull)}\n` : '') +
+          (c.infraCost > 0 ? `• Зарядки на бар (${c.chargerCount} шт.): ${fmtTL(c.infraCost)}\n` : '') +
+          `ИТОГО БЮДЖЕТ: ${fmtTL(c.grandTotal)}`
+        : `Maliyet Özeti: Akıllı Ahşap Peçetelik (${state.qty} Masa)\n` +
+          `• Ekran: ${disp.name.tr} (${fmtTL(c.pDisp)})\n` +
+          `• Kart: ${disp.allInOne ? 'Dahili (0 TL)' : mcu.name.tr + ' (' + fmtTL(c.pMcu) + ')'}\n` +
+          `• Güç: ${pow.name.tr} (${fmtTL(c.pPow)})\n` +
+          `• Ahşap & Montaj: ${fmtTL(c.pWoodTotal)}\n` +
+          `• 1 Masa (Temel): ${fmtTL(c.unitBase)}\n` +
+          (pow.isBattery && state.rotation ? `• 1 Masa (Yedek Piller Dahil): ${fmtTL(c.unitFull)}\n` : '') +
+          (c.infraCost > 0 ? `• Bar Şarj Cihazları (${c.chargerCount} ad.): ${fmtTL(c.infraCost)}\n` : '') +
+          `TOPLAM BÜTÇE: ${fmtTL(c.grandTotal)}`;
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(I18N[lang].toastCopied);
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. INITIALIZE
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+      populateDropdowns();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
