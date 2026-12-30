@@ -30,6 +30,7 @@ class SmokeTest {
     @Suppress("UNCHECKED_CAST")
     private fun <T> flow(o: Any, f: String) = o.javaClass.getDeclaredField(f).apply { isAccessible = true }.get(o) as MutableStateFlow<T>
     @Test fun launches() {
+        com.google.mlkit.common.MlKit.initialize(org.robolectric.RuntimeEnvironment.getApplication())
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         val vm = ViewModelProvider(a)[TranslatorViewModel::class.java]
         rule.mainClock.autoAdvance = false
