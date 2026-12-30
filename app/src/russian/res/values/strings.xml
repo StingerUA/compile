@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Переводчик RU</string>
+    <string name="status_no_wifi">Нет Wi-Fi</string>
+    <string name="status_searching">Поиск второго телефона…</string>
+    <string name="status_connected">Подключено: %1$s</string>
+    <string name="my_ip">Мой IP: %1$s</string>
+    <string name="ip_unknown">нет</string>
+    <string name="enter_ip">Ввести IP</string>
+    <string name="ip_dialog_title">IP второго телефона</string>
+    <string name="ip_dialog_hint">Посмотрите «IP» вверху экрана на втором телефоне и введите его здесь. Нужно, только если телефоны не нашли друг друга сами.</string>
+    <string name="ip_invalid">Введите адрес вида 192.168.1.25</string>
+    <string name="connect">Подключить</string>
+    <string name="cancel">Отмена</string>
+    <string name="clear_ip">Удалить</string>
+    <string name="model_downloading">Загрузка языковой модели (один раз, около 60 МБ)…</string>
+    <string name="model_failed">Не удалось загрузить языковую модель. Проверьте интернет.</string>
+    <string name="retry">Повторить</string>
+    <string name="empty_hint">Нажмите синюю кнопку и говорите по-русски</string>
+    <string name="start_recording">Начать запись</string>
+    <string name="stop_recording">Остановить запись</string>
+    <string name="err_mic_permission">Разрешите доступ к микрофону в настройках приложения</string>
+    <string name="err_no_recognizer">Распознавание речи недоступно. Установите или включите приложение Google.</string>
+    <string name="err_language">Русский язык недоступен в распознавании речи. Скачайте его в настройках приложения Google → Голос.</string>
+    <string name="err_speech_network">Нет интернета для распознавания речи, повторяю…</string>
+    <string name="err_tts">Нет русского голоса. Установите его: Настройки → Синтез речи → Google.</string>
+    <string name="err_translate">Не удалось перевести фразу</string>
+    <string name="err_same_app">На втором телефоне тоже «Переводчик RU». Там нужен «Çevirmen TR».</string>
+</resources>

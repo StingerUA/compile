@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Çevirmen TR</string>
+    <string name="status_no_wifi">Wi-Fi yok</string>
+    <string name="status_searching">Diğer telefon aranıyor…</string>
+    <string name="status_connected">Bağlandı: %1$s</string>
+    <string name="my_ip">IP adresim: %1$s</string>
+    <string name="ip_unknown">yok</string>
+    <string name="enter_ip">IP gir</string>
+    <string name="ip_dialog_title">Diğer telefonun IP adresi</string>
+    <string name="ip_dialog_hint">Diğer telefonun ekranının üstündeki IP adresini buraya yazın. Yalnızca telefonlar birbirini kendiliğinden bulamazsa gerekir.</string>
+    <string name="ip_invalid">192.168.1.25 biçiminde bir adres girin</string>
+    <string name="connect">Bağlan</string>
+    <string name="cancel">İptal</string>
+    <string name="clear_ip">Sil</string>
+    <string name="model_downloading">Dil modeli indiriliyor (bir kez, yaklaşık 60 MB)…</string>
+    <string name="model_failed">Dil modeli indirilemedi. İnternet bağlantısını kontrol edin.</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="empty_hint">Mavi düğmeye basın ve Türkçe konuşun</string>
+    <string name="start_recording">Kaydı başlat</string>
+    <string name="stop_recording">Kaydı durdur</string>
+    <string name="err_mic_permission">Uygulama ayarlarından mikrofon izni verin</string>
+    <string name="err_no_recognizer">Konuşma tanıma kullanılamıyor. Google uygulamasını yükleyin veya etkinleştirin.</string>
+    <string name="err_language">Konuşma tanımada Türkçe kullanılamıyor. Google uygulaması ayarları → Ses bölümünden indirin.</string>
+    <string name="err_speech_network">Konuşma tanıma için internet yok, yeniden deneniyor…</string>
+    <string name="err_tts">Türkçe ses bulunamadı. Ayarlar → Metin okuma → Google bölümünden yükleyin.</string>
+    <string name="err_translate">Cümle çevrilemedi</string>
+    <string name="err_same_app">Diğer telefonda da «Çevirmen TR» yüklü. Orada «Переводчик RU» olmalı.</string>
+</resources>
