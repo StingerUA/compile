@@ -76,7 +76,11 @@ fun TranslatorScreen(viewModel: TranslatorViewModel) {
     }
 
     MaterialTheme(colorScheme = darkColorScheme(primary = Color(0xFF7FAEFF))) {
-        Surface(Modifier.fillMaxSize(), color = colorResource(R.color.app_background)) {
+        Surface(
+            Modifier.fillMaxSize(),
+            color = colorResource(R.color.app_background),
+            contentColor = Color.White,
+        ) {
             Column(Modifier.safeDrawingPadding()) {
                 StatusBar(link) { showIpDialog = true }
                 Notices(ui, link.sameApp, viewModel::downloadModel)
